@@ -1,31 +1,57 @@
 <?php
 require 'vendor/autoload.php';
 
-use App\MagicClass;
+use App\Point;
+use App\Vector;
 
-echo "Демонстрация магических методов\n";
+echo "Демонстрация геометрии\n\n";
 
-// 1. __construct
-$obj = new MagicClass();
+// 3.a. Точка T1 с произвольными координатами
+$T1 = new Point(2.0, 3.0);
+echo "1. Точка T1: " . $T1 . "\n\n";
 
-// 2. __set и __get
-$obj->testProperty = 'value';
-$val = $obj->nonExistent;
+// 3.b. Произвольный вектор V1
+$V1 = new Vector(3.0, 4.0);
+echo "2. Вектор V1: " . $V1 . "\n";
 
-// 3. __isset и __unset
-isset($obj->anotherProp);
-unset($obj->anotherProp);
+// 3.c. Нулевой вектор V2
+$V2 = new Vector(0.0, 0.0);
+echo "3. Вектор V2 (нулевой): " . $V2 . "\n";
 
-// 4. __call
-$obj->nonExistentMethod();
+// 3.d. Вектор V3, перпендикулярный V1
+// Если V1 = (x, y), то перпендикулярный = (-y, x)
+$V3 = new Vector(-4.0, 3.0);
+echo "4. Вектор V3 (перпендикулярный V1): " . $V3 . "\n\n";
 
-// 5. __toString
-echo $obj;
+// 4. Длина каждого вектора
+echo "5. Длины векторов:\n";
+echo "   Длина V1: " . $V1->length() . "\n";
+echo "   Длина V2: " . $V2->length() . "\n";
+echo "   Длина V3: " . $V3->length() . "\n\n";
 
-// 6. __invoke
-$obj();
+// 5. Проверяем перпендикулярность V1 и V3
+echo "6. Проверка перпендикулярности:\n";
+if ($V1->isPerpendicular($V3)) {
+    echo "   V1 и V3 перпендикулярны\n";
+} else {
+    echo "   V1 и V3 НЕ перпендикулярны\n";
+}
+echo "\n";
 
-// 7. __clone
-$obj2 = clone $obj;
+// Проверка нулевого вектора
+echo "7. Проверка нулевого вектора:\n";
+if ($V2->isZero()) {
+    echo "   V2 является нулевым вектором\n";
+} else {
+    echo "   V2 НЕ является нулевым вектором\n";
+}
+echo "\n";
 
-echo "Конец скрипта\n";
+// 6. Переносим точку T1 на вектор V1
+echo "8. Перенос точки T1 на вектор V1:\n";
+echo "   До переноса: " . $T1 . "\n";
+$T1->moveX($V1->x);
+$T1->moveY($V1->y);
+echo "   После переноса: " . $T1 . "\n";
+
+echo "\nКонец\n";
